@@ -1,6 +1,6 @@
 # AGENTS.md
 
-本仓属于 `next40-20261210`，任务 ID `next40-30-gongyingshang-20261210`。
+本仓属于 `next40-20261210`，任务 ID `next40-30-supplier-rating-20261210`。
 
 ## 必读
 
@@ -10,8 +10,8 @@
 
 ## 工程入口
 
-- CLI：`python -m gongyingshang intake --input examples/gongyingshang-case.json`
-- Web：`uvicorn gongyingshang.iface.web:app`
+- CLI：`python -m supplier_rating intake --input examples/supplier-rating-case.json`
+- Web：`uvicorn supplier_rating.iface.web:app`
 - 测试：`pytest -q`
 - 静态检查：`ruff check .`
 

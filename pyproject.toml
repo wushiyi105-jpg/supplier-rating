@@ -3,7 +3,7 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "gongyingshang"
+name = "supplier_rating"
 version = "0.1.0"
 description = "供应商评级：多维度评分卡"
 readme = "README.md"
@@ -26,10 +26,10 @@ dev = [
 ]
 
 [project.scripts]
-gongyingshang = "gongyingshang.iface.cli:app"
+supplier_rating = "supplier_rating.iface.cli:app"
 
 [tool.hatch.build.targets.wheel]
-packages = ["gongyingshang"]
+packages = ["supplier_rating"]
 
 [tool.ruff]
 line-length = 100
@@ -39,4 +39,4 @@ target-version = "py310"
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["gongyingshang"]
+known-first-party = ["supplier_rating"]

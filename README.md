@@ -24,22 +24,22 @@
 python -m venv .venv
 . .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-python -m gongyingshang intake --input examples/gongyingshang-case.json --out draft.json
-uvicorn gongyingshang.iface.web:app --reload
+python -m supplier_rating intake --input examples/supplier-rating-case.json --out draft.json
+uvicorn supplier_rating.iface.web:app --reload
 ```
 
 - CLI 独立读取 JSON 输入，写出 `model_pending` 草稿，并对缺失字段返回退出码 2。
 - Web 提供 `GET /`、`POST /intake` 与 `GET /healthz`，返回同一领域草稿结构。
-- `python -m gongyingshang doctor` 检查包版本和样例可读性。
+- `python -m supplier_rating doctor` 检查包版本和样例可读性。
 
 ## 输入样例
 
-`examples/gongyingshang-case.json` 为合成契约样例，结构包含 `case_id`、`title`、`context`、`facts`、`sources`。请勿把它当作真实业务记录。
+`examples/supplier-rating-case.json` 为合成契约样例，结构包含 `case_id`、`title`、`context`、`facts`、`sources`。请勿把它当作真实业务记录。
 
 ## 目录
 
 ```text
-gongyingshang/
+supplier_rating/
   domain/       输入校验与草稿壳
   iface/        Typer CLI / FastAPI Web
   templates/    Web 首页

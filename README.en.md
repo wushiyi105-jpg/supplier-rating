@@ -20,8 +20,8 @@ The model performs semantic judgement, evidence selection, attribution, routing,
 python -m venv .venv
 . .venv/bin/activate
 pip install -e ".[dev]"
-python -m gongyingshang intake --input examples/gongyingshang-case.json --out draft.json
-uvicorn gongyingshang.iface.web:app --reload
+python -m supplier_rating intake --input examples/supplier-rating-case.json --out draft.json
+uvicorn supplier_rating.iface.web:app --reload
 ```
 
 ## Author
