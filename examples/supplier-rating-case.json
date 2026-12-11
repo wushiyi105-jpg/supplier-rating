@@ -1,46 +1,166 @@
 {
   "case_id": "supplier-rating-synthetic-001",
   "title": "供应商评级",
-  "context": "合成输入，仅用于建仓与契约测试；正式任务须替换为真实授权数据并标注来源版本。",
+  "context": "合成输入：五家虚构供应商的资质、交付、质量与报价档案，仅用于门禁与合成 HTTP 验证，不代表真实企业记录。",
   "facts": {
     "synthetic": true,
-    "scenario": "合成样例：供应商评级；仅用于建仓与契约测试，不代表真实业务记录",
-    "bom_lines": [
+    "as_of": "2026-12-10",
+    "buyer": {
+      "company": "合成智能制造有限公司",
+      "category": "电动推杆结构件与总装辅料"
+    },
+    "policy": {
+      "version": "SUP-POL-2026.4",
+      "period": "2026Q2-2026Q4"
+    },
+    "suppliers": [
       {
-        "part": "SYN-PART-001",
-        "qty": 2,
-        "unit_cost": 18.5
-      }
-    ],
-    "supplier_records": [
+        "supplier_id": "SYN-SUP-01",
+        "name": "合成精密",
+        "region": "华东",
+        "tier_current": "战略",
+        "qualifications": [
+          {"code": "ISO9001", "name": "质量管理体系", "required": true, "valid": true},
+          {"code": "IATF16949", "name": "汽车行业质量体系", "required": true, "valid": true},
+          {"code": "ISO14001", "name": "环境管理体系", "required": true, "valid": true},
+          {"code": "ROHS", "name": "有害物质限制", "required": false, "valid": true}
+        ],
+        "deliveries": [
+          {"order_id": "SO-1001", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1002", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1003", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1004", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1005", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1006", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1007", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1008", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1009", "on_time": true, "delivered": 100, "accepted": 98},
+          {"order_id": "SO-1010", "on_time": false, "delivered": 100, "accepted": 98}
+        ],
+        "quality": [
+          {"batch_id": "QB-1101", "inspected": 250, "defects": 3, "critical": 0},
+          {"batch_id": "QB-1102", "inspected": 250, "defects": 2, "critical": 0}
+        ],
+        "price": {"quote": 100.0, "benchmark": 98.0, "currency": "CNY"}
+      },
       {
-        "supplier": "合成供应商",
-        "score": 82
-      }
-    ],
-    "spc": [
+        "supplier_id": "SYN-SUP-02",
+        "name": "合成五金",
+        "region": "华中",
+        "tier_current": "合格",
+        "qualifications": [
+          {"code": "ISO9001", "name": "质量管理体系", "required": true, "valid": true},
+          {"code": "IATF16949", "name": "汽车行业质量体系", "required": true, "valid": false},
+          {"code": "ISO14001", "name": "环境管理体系", "required": true, "valid": true},
+          {"code": "ROHS", "name": "有害物质限制", "required": false, "valid": true}
+        ],
+        "deliveries": [
+          {"order_id": "SO-2001", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-2002", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-2003", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-2004", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-2005", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-2006", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-2007", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-2008", "on_time": false, "delivered": 100, "accepted": 95}
+        ],
+        "quality": [
+          {"batch_id": "QB-2101", "inspected": 200, "defects": 7, "critical": 1},
+          {"batch_id": "QB-2102", "inspected": 200, "defects": 5, "critical": 1}
+        ],
+        "price": {"quote": 51.6, "benchmark": 48.0, "currency": "CNY"}
+      },
       {
-        "sample": 1,
-        "value": 10.2,
-        "limit": 11.0
-      }
-    ],
-    "inventory": [
+        "supplier_id": "SYN-SUP-03",
+        "name": "合成电机",
+        "region": "华南",
+        "tier_current": "战略",
+        "qualifications": [
+          {"code": "ISO9001", "name": "质量管理体系", "required": true, "valid": true},
+          {"code": "IATF16949", "name": "汽车行业质量体系", "required": true, "valid": true},
+          {"code": "ISO14001", "name": "环境管理体系", "required": true, "valid": true},
+          {"code": "ROHS", "name": "有害物质限制", "required": false, "valid": true}
+        ],
+        "deliveries": [
+          {"order_id": "SO-3001", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3002", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3003", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3004", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3005", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3006", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3007", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3008", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3009", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3010", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-3011", "on_time": true, "delivered": 100, "accepted": 95},
+          {"order_id": "SO-3012", "on_time": false, "delivered": 100, "accepted": 95}
+        ],
+        "quality": [
+          {"batch_id": "QB-3101", "inspected": 300, "defects": 2, "critical": 0},
+          {"batch_id": "QB-3102", "inspected": 300, "defects": 1, "critical": 0}
+        ],
+        "price": {"quote": 210.0, "benchmark": 205.0, "currency": "CNY"}
+      },
       {
-        "sku": "SYN-SKU-002",
-        "age_days": 190,
-        "qty": 40
+        "supplier_id": "SYN-SUP-04",
+        "name": "合成钣金",
+        "region": "西南",
+        "tier_current": "合格",
+        "qualifications": [
+          {"code": "ISO9001", "name": "质量管理体系", "required": true, "valid": true},
+          {"code": "IATF16949", "name": "汽车行业质量体系", "required": true, "valid": true},
+          {"code": "ISO14001", "name": "环境管理体系", "required": true, "valid": true},
+          {"code": "ROHS", "name": "有害物质限制", "required": false, "valid": true}
+        ],
+        "deliveries": [
+          {"order_id": "SO-4001", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-4002", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-4003", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-4004", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-4005", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-4006", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-4007", "on_time": true, "delivered": 100, "accepted": 85},
+          {"order_id": "SO-4008", "on_time": true, "delivered": 100, "accepted": 85},
+          {"order_id": "SO-4009", "on_time": false, "delivered": 100, "accepted": 85}
+        ],
+        "quality": [
+          {"batch_id": "QB-4101", "inspected": 150, "defects": 3, "critical": 0},
+          {"batch_id": "QB-4102", "inspected": 150, "defects": 3, "critical": 0}
+        ],
+        "price": {"quote": 33.0, "benchmark": 32.0, "currency": "CNY"}
+      },
+      {
+        "supplier_id": "SYN-SUP-05",
+        "name": "合成包装",
+        "region": "华北",
+        "tier_current": "观察",
+        "qualifications": [
+          {"code": "ISO9001", "name": "质量管理体系", "required": true, "valid": true},
+          {"code": "IATF16949", "name": "汽车行业质量体系", "required": false, "valid": true},
+          {"code": "ISO14001", "name": "环境管理体系", "required": true, "valid": true},
+          {"code": "ROHS", "name": "有害物质限制", "required": true, "valid": false}
+        ],
+        "deliveries": [
+          {"order_id": "SO-5001", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-5002", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-5003", "on_time": true, "delivered": 100, "accepted": 100},
+          {"order_id": "SO-5004", "on_time": true, "delivered": 100, "accepted": 90},
+          {"order_id": "SO-5005", "on_time": true, "delivered": 100, "accepted": 90},
+          {"order_id": "SO-5006", "on_time": false, "delivered": 100, "accepted": 90}
+        ],
+        "quality": [
+          {"batch_id": "QB-5101", "inspected": 100, "defects": 5, "critical": 0},
+          {"batch_id": "QB-5102", "inspected": 100, "defects": 3, "critical": 1}
+        ],
+        "price": {"quote": 12.5, "benchmark": 11.2, "currency": "CNY"}
       }
     ]
   },
   "sources": [
-    {
-      "name": "供应商评级合成样例",
-      "version": "2026-12-10",
-      "note": "synthetic fixture"
-    }
+    {"name": "合成供应商档案", "version": "2026-12-10", "note": "synthetic fixture"},
+    {"name": "合成采购与验收台账", "version": "2026Q2-Q4", "note": "synthetic fixture"}
   ],
   "user_preferences": [
-    "待阶段 B 由用户输入补充"
+    "优先复核一票否决与交付拖欠，价格因素放在后面"
   ]
 }

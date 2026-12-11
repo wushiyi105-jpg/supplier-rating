@@ -3,13 +3,13 @@ requires = ["hatchling>=1.25"]
 build-backend = "hatchling.build"
 
 [project]
-name = "supplier_rating"
-version = "0.1.0"
-description = "供应商评级：多维度评分卡"
+name = "supplier-rating"
+version = "0.2.0"
+description = "供应商评级：结合资质交付证据的供应商证据评分卡"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
-authors = [{ name = "Luo Zhizhi" }]
+authors = [{ name = "罗之之·15071889700" }]
 dependencies = [
   "fastapi>=0.115,<1",
   "uvicorn>=0.30,<1",
@@ -40,3 +40,7 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["supplier_rating"]
+
+[tool.ruff.lint.per-file-ignores]
+"supplier_rating/iface/cli.py" = ["B008"]
+"tests/fixture_model.py" = ["N802"]

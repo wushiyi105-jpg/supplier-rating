@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ report_id }} · {{ title }}</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+           background: #f5f7fb; color: #172033; }
+    main { max-width: 1040px; margin: 0 auto; padding: 40px 20px 64px; }
+    .head { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 18px; }
+    .badge { border-radius: 999px; padding: 6px 12px; font-size: 13px; background: #eef4ff; color: #2456b6; }
+    .ok { background: #e8f7ee; color: #1f7a45; }
+    .bad { background: #fdecec; color: #a32626; }
+    .table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden;
+             box-shadow: 0 10px 26px rgba(24, 39, 75, .06); margin-bottom: 24px; }
+    .table th, .table td { padding: 10px 12px; border-bottom: 1px solid #eef2f8; font-size: 14px; text-align: left; }
+    .table th { background: #f7f9fd; color: #46536a; font-weight: 600; }
+    pre { background: #fff; border-radius: 14px; padding: 24px; white-space: pre-wrap; word-break: break-word;
+          box-shadow: 0 10px 26px rgba(24, 39, 75, .06); line-height: 1.7; font-size: 14px; }
+  </style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <span class="badge">{{ report_id }} · v{{ version }} · {{ status }}</span>
+    <span class="badge {{ 'ok' if gate_passed else 'bad' }}">
+      {{ '20 项门禁通过' if gate_passed else '门禁未通过' }}
+    </span>
+    <span class="badge">供应商 {{ counts.suppliers }} 家 · 整改 {{ counts.items }} 条 · 阻断 {{ counts.blocking }} 条</span>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr><th>供应商</th><th>区域</th><th>总分</th><th>等级</th><th>一票否决</th><th>结论</th></tr>
+    </thead>
+    <tbody>
+      {% for supplier in suppliers %}
+      <tr>
+        <td>{{ supplier.supplier_id }} {{ supplier.name }}</td>
+        <td>{{ supplier.region }}</td>
+        <td>{{ '%.2f'|format(supplier.total) }}</td>
+        <td>{{ supplier.grade }} · {{ supplier.tier }}</td>
+        <td>{{ '是' if supplier.veto else '否' }}</td>
+        <td>{{ supplier.verdict }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <pre>{{ markdown }}</pre>
+</main>
+</body>
+</html>
