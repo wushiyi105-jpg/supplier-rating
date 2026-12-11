@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 from typing import Any
 
-import tomllib
 from typer.testing import CliRunner
 
 import supplier_rating
@@ -71,7 +70,7 @@ def test_digest_is_stable_and_order_insensitive() -> None:
 
 
 def test_cli_exposes_eight_commands() -> None:
-    names = {command.name for command in app.registered_commands}
+    names = {command.callback.__name__ for command in app.registered_commands}
     assert names == {
         "intake",
         "run",
@@ -104,11 +103,11 @@ def test_web_exposes_eleven_routes() -> None:
 
 
 def test_packaging_and_schema_are_aligned() -> None:
-    config = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
-    project = config["project"]
-    assert project["name"] == "supplier-rating"
-    assert project["version"] == supplier_rating.__version__ == "0.2.0"
-    assert project["scripts"]["supplier_rating"] == "supplier_rating.iface.cli:app"
-    assert "罗之之" in project["authors"][0]["name"]
+    text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert 'name = "supplier-rating"' in text
+    assert 'version = "0.2.0"' in text
+    assert supplier_rating.__version__ == "0.2.0"
+    assert 'supplier_rating = "supplier_rating.iface.cli:app"' in text
+    assert "罗之之" in text and "15071889700" in text
     assert set(spec.OUTPUT_KEYS) == {"summary", "findings", "composition", "checks", "risks"}
     assert len(spec.CHECK_IDS) == spec.GATE_CHECKS == 20

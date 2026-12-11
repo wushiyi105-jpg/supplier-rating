@@ -105,8 +105,10 @@ def test_duplicate_supplier_id_is_rejected(case: dict[str, Any]) -> None:
 
 def test_accepted_above_delivered_is_rejected(case: dict[str, Any]) -> None:
     broken = copy.deepcopy(case)
-    order = broken["facts"]["suppliers"][0]["deliveries"][0]
-    order["accepted"] = order["delivered"] + 1
+    deliveries = broken["facts"]["suppliers"][0]["deliveries"]
+    for order in deliveries:
+        order["accepted"] = order["delivered"]
+    deliveries[0]["accepted"] = deliveries[0]["delivered"] + 1
     with pytest.raises(FactsError, match="accepted quantity"):
         build_facts(broken)
 
