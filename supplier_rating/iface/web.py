@@ -153,7 +153,7 @@ def get_report(report_id: str) -> dict[str, Any]:
         "payload": row["payload"],
         "marks": row["marks"],
         "edits": row["edits"],
-        "gate": row["facts"]["gate"],
+        "gate": row["marks"],
         "counts": row["facts"]["counts"],
         "facts": {
             "totals": row["facts"]["totals"],
