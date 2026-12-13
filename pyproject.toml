@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "supplier-rating"
-version = "0.2.0"
+version = "0.3.0"
 description = "供应商评级：结合资质交付证据的供应商证据评分卡"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -44,3 +44,4 @@ known-first-party = ["supplier_rating"]
 [tool.ruff.lint.per-file-ignores]
 "supplier_rating/iface/cli.py" = ["B008"]
 "tests/fixture_model.py" = ["N802"]
+

@@ -34,6 +34,12 @@ def _now() -> str:
     return datetime.now().astimezone().isoformat(timespec="seconds")
 
 
+def db_path() -> Path:
+    """Resolve the SQLite path from the environment or the build directory."""
+    raw = os.environ.get("SUPPLIER_RATING_DB") or "build/supplier-rating.sqlite3"
+    return Path(raw)
+
+
 class SheetStore:
     def __init__(self, db_path: Path | str | None = None) -> None:
         if db_path is None:
@@ -138,3 +144,4 @@ class SheetStore:
 
 
 __all__ = ["SheetStore"]
+

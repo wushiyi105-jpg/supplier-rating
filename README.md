@@ -4,10 +4,11 @@
 
 ## 当前阶段
 
-阶段 B：四维加权评分 + 一票否决 + 运行时模型取舍 + 20 项门禁已实现。
+阶段 C：四维加权评分 + 一票否决 + 运行时工具计划 + 20 项门禁 + 多页 UI + BYOK 已实现。
 程序按「资质 30 / 交付 30 / 质量 25 / 价格 15」算出每家供应商的四维得分、总分、等级与
-一票否决结论，并把每一处失分整理成候选整改条目；运行时模型负责从中挑出本轮真正要盯的
-几条，写清失分归因、整改动作与判断边界。
+一票否决结论，并把每一处失分整理成候选整改条目；运行时模型先调用 7 个只读工具核对证据，
+再从候选中挑出本轮真正要盯的几条，写清失分归因、整改动作与判断边界。确认时逐工具重放
+观测内容和 SHA，再重跑全部门禁；任一不一致即判篡改。
 
 ## 核心模型任务
 
@@ -37,11 +38,22 @@ supplier_rating run --input examples/supplier-rating-case.json
 uvicorn supplier_rating.iface.web:app --reload
 ```
 
-- CLI 8 命令：`intake`、`run`、`show`、`export`、`revise`、`confirm`、`history`、`doctor`。
-- Web 11 端点：`/`、`/intake`、`POST /reports`、`GET /reports`、`/reports/{id}`、
-  `/reports/{id}/page`、`/reports/{id}/sheet`、`/reports/{id}/edits`、
-  `/reports/{id}/confirm`、`/sample`、`/healthz`。
+- CLI 10 主命令：`intake`、`run`、`show`、`export`、`revise`、`confirm`、`history`、`doctor`、
+  `agent-run`、`agent-confirm`；`settings show|save|test|clear` 4 个子命令。
+- Web 24 个 `@app` 路由 + `/static`：8 个页面（`/`、`/workbench`、`/intake`、`/reports-page`、
+  `/agent`、`/settings`、`/about`、`/reports/{id}/page`）以及报告 JSON/改稿/确认/导出、
+  Agent 执行/确认、设置读写/探活、`/sample`、`/healthz`。
 - 结果落 SQLite（默认 `build/supplier-rating.sqlite3`，表 `supplier_sheets`），确认后不可改稿。
+
+## Agent 运行时
+
+- 7 个只读工具：`supplier_overview`、`supplier_detail`、`item_detail`、
+  `composition_detail`、`qualification_detail`、`delivery_detail`、`source_lookup`。
+- tool-or-final 协议：最多 5 步；给终稿前至少两个不同工具成功；未知工具、未知对象、
+  多余参数、跳步 final 均显式失败。
+- 每个 observation 带 `observation_sha256`；确认阶段逐工具重算内容与 SHA。
+- BYOK：`/settings` 可保存 base_url、模型名与 Key，Key 异或加密封存、接口只回末四位；
+  也兼容 `SUPPLIER_RATING_MODEL_*` 环境变量。
 
 ## 评分口径
 
@@ -65,12 +77,14 @@ uvicorn supplier_rating.iface.web:app --reload
 
 ```text
 supplier_rating/
-  domain/       评分、门禁、渲染、SQLite 与编排
+  domain/       评分、工具注册、计划重放、门禁、渲染、SQLite 与编排
   iface/        Typer CLI / FastAPI Web
-  templates/    首页与评分卡页
+  templates/    8 页模板（含详情页工具轨迹）
+  static/       CSS 与工作台/Agent/设置脚本
 examples/       合成输入
-scripts/        合成 HTTP 证据脚本
-docs/           商用标准、AI 能力边界、构建状态
+scripts/        合成 HTTP 证据与 Agent 证据脚本
+docs/           商用标准、AI 能力边界、构建状态、页面清单、自检
+tests/          契约、事实、模型、门禁、流程与 Agent 测试
 tests/          契约、事实、模型、门禁与流程测试
 ```
 

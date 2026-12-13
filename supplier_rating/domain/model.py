@@ -242,3 +242,29 @@ def generate(config: ModelConfig, facts: dict[str, Any]) -> tuple[dict[str, Any]
     raw = transport.post(build_messages(facts))
     output = parse_output(parse_envelope(raw))
     return output, transport.requests_made
+
+
+def probe_model() -> dict[str, Any]:
+    """Send one minimal request to verify the runtime model configuration."""
+    config = ModelConfig.from_env()
+    transport = HttpTransport(config)
+    envelope = transport.post(
+        [{"role": "user", "content": '只回复 {"status":"ok"}，不要输出其他文字。'}]
+    )
+    content = parse_envelope(envelope)
+    return {"status": "ok", "detail": content[:80], "requests": transport.requests_made}
+
+
+__all__ = [
+    "HttpTransport",
+    "ModelConfig",
+    "ModelConfigError",
+    "ModelHTTPError",
+    "ModelOutputError",
+    "ModelTimeout",
+    "build_messages",
+    "generate",
+    "parse_envelope",
+    "parse_output",
+    "probe_model",
+]
