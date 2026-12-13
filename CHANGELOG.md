@@ -6,7 +6,7 @@
 - 确认阶段逐工具重放观测内容与 SHA，再重跑 20 项门禁。
 - 8 页 UI + 4 个静态文件、BYOK 设置（Key 只回末四位）、10 张截图。
 - CLI 10 主命令 + settings 4 子命令、Web 24 个 @app 路由 + /static。
-- Agent 证据脚本、CI 双版本 100 例与 8 个 artifact。
+- Agent 证据脚本、CI 双版本 57 例与 8 个 artifact。
 
 ## 0.2.0 - 2026-12-11
 
