@@ -128,6 +128,6 @@ def test_packaging_and_schema_are_aligned() -> None:
     assert 'version = "0.3.0"' in text
     assert supplier_rating.__version__ == "0.3.0"
     assert 'supplier_rating = "supplier_rating.iface.cli:app"' in text
-    assert "罗之之" in text and "15071889700" in text
+    assert "Genevieve Archer" in text and "JohnAbuhl@outlook.com" in text
     assert set(spec.OUTPUT_KEYS) == {"summary", "findings", "composition", "checks", "risks"}
     assert len(spec.CHECK_IDS) == spec.GATE_CHECKS == 20

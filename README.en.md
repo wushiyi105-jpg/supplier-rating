@@ -56,4 +56,4 @@ Web: `/`, `/intake`, `POST /reports`, `GET /reports`, `/reports/{id}`, `/reports
 
 ## Author
 
-罗之之 · GitHub @wushiyi105-jpg · 15071889700
+Genevieve Archer · GitHub @wushiyi105-jpg · JohnAbuhl@outlook.com
