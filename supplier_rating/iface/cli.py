@@ -61,7 +61,7 @@ def run(
     ),
     db: Path = typer.Option(None, "--db", help=DB_HELP, dir_okay=False),
 ) -> None:
-    """Roll up the cost tree, call the runtime model and enforce 20 gates."""
+    """Score the four supplier dimensions, call the runtime model and enforce 20 gates."""
     try:
         case = engine.load_case(input_path)
         record, gate = engine.run_report(case, store=SheetStore(db))
@@ -79,19 +79,14 @@ def run(
         console.print(f"[red]模型调用失败：{exc}[/red]")
         raise typer.Exit(5) from exc
     facts = record["facts"]
-    totals = facts["totals"]
     anchors = facts["anchors"]
     console.print(f"[green]门禁 {gate['checks_count']} 项全部通过[/green]")
     console.print(f"评分卡完成：{record['report_id']}（v{record['version']}）")
     console.print(
-        f"{facts['cost_object']['product_id']} 标准成本 {anchors['std_cost_text']}、"
-        f"报价成本 {anchors['actual_cost_text']}、差异 {anchors['variance_text']}"
-        f"（{anchors['rate_text']}），追查 {len(record['payload']['findings'])} 项"
-        f"（阻断 {record['blocking']}），等级 {facts['level']}"
+        f"{anchors['suppliers_text']}供应商，平均 {anchors['average_text']}，"
+        f"{anchors['verdict']}；整改 {anchors['items_text']}"
+        f"（阻断 {anchors['blocking_text']}），等级分布 {anchors['distribution_text']}"
     )
-    console.print(f"报价毛利 {anchors['margin_text']}，目标 {anchors['target_margin_text']}")
-    if totals["variance"] < 0:
-        console.print("[yellow]差异为负（成本下降），本单仍按绝对值排序[/yellow]")
 
 
 @app.command()
@@ -103,7 +98,7 @@ def show(
     row = SheetStore(db).get(report_id)
     if row is None:
         console.print(f"[red]未知报告：{report_id}[/red]")
-        raise typer.Exit(2)
+        raise typer.Exit(7)
     console.print(row["markdown"], markup=False)
 
 
@@ -117,7 +112,7 @@ def export(
     row = SheetStore(db).get(report_id)
     if row is None:
         console.print(f"[red]未知报告：{report_id}[/red]")
-        raise typer.Exit(2)
+        raise typer.Exit(7)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(row["markdown"], encoding="utf-8")
     size = len(row["markdown"].encode("utf-8"))
@@ -140,7 +135,7 @@ def revise(
         record = engine.apply_edits(report_id, payload, store=SheetStore(db))
     except ReportNotFound:
         console.print(f"[red]未知报告：{report_id}[/red]")
-        raise typer.Exit(2) from None
+        raise typer.Exit(7) from None
     except ConfirmedVersionError as exc:
         console.print(f"[red]已确认版本不可修改：{exc}[/red]")
         raise typer.Exit(4) from exc
@@ -160,7 +155,7 @@ def confirm(
         record = engine.confirm_report(report_id, store=SheetStore(db))
     except ReportNotFound:
         console.print(f"[red]未知报告：{report_id}[/red]")
-        raise typer.Exit(2) from None
+        raise typer.Exit(7) from None
     except TamperError as exc:
         console.print(f"[red]摘要校验失败：{exc}[/red]")
         raise typer.Exit(4) from exc
@@ -244,7 +239,7 @@ def agent_confirm(
         record = agent.confirm_agent(report_id, store=SheetStore(db))
     except ReportNotFound:
         console.print(f"[red]未知报告：{report_id}[/red]")
-        raise typer.Exit(2) from None
+        raise typer.Exit(7) from None
     except TamperError as exc:
         console.print(f"[red]确认失败：{exc}[/red]")
         raise typer.Exit(4) from exc
@@ -268,7 +263,7 @@ def settings_save(
         result = ai_settings.save_settings(base_url, model, api_key)
     except ValueError as exc:
         console.print(f"[red]保存失败：{exc}[/red]")
-        raise typer.Exit(2) from exc
+        raise typer.Exit(7) from exc
     console.print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
@@ -287,4 +282,5 @@ def settings_test() -> None:
 def settings_clear() -> None:
     """Clear the sealed API key while keeping base URL and model."""
     console.print(json.dumps(ai_settings.clear_key(), ensure_ascii=False, indent=2))
+
 

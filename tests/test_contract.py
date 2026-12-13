@@ -69,7 +69,7 @@ def test_digest_is_stable_and_order_insensitive() -> None:
     assert canonical_digest(case) == canonical_digest(reordered)
 
 
-def test_cli_exposes_eight_commands() -> None:
+def test_cli_exposes_ten_commands() -> None:
     names = {command.callback.__name__ for command in app.registered_commands}
     assert names == {
         "intake",
@@ -80,13 +80,21 @@ def test_cli_exposes_eight_commands() -> None:
         "confirm",
         "history",
         "doctor",
+        "agent_run",
+        "agent_confirm",
     }
+    assert {group.name for group in app.registered_groups} == {"settings"}
 
 
-def test_web_exposes_eleven_routes() -> None:
-    routes = {(route.path, tuple(sorted(route.methods or []))) for route in web_app.routes}
+def test_web_exposes_stage_c_routes() -> None:
+    routes = {
+        (route.path, tuple(sorted(route.methods or [])))
+        for route in web_app.routes
+        if hasattr(route, "methods")
+    }
     expected = {
         ("/", ("GET",)),
+        ("/intake", ("GET",)),
         ("/intake", ("POST",)),
         ("/reports", ("GET",)),
         ("/reports", ("POST",)),
@@ -97,16 +105,28 @@ def test_web_exposes_eleven_routes() -> None:
         ("/reports/{report_id}/confirm", ("POST",)),
         ("/sample", ("GET",)),
         ("/healthz", ("GET",)),
+        ("/workbench", ("GET",)),
+        ("/reports-page", ("GET",)),
+        ("/agent", ("GET",)),
+        ("/agent/reports", ("POST",)),
+        ("/agent/run", ("POST",)),
+        ("/agent/{report_id}/confirm", ("POST",)),
+        ("/settings", ("GET",)),
+        ("/settings/api", ("GET",)),
+        ("/settings/api", ("POST",)),
+        ("/settings/test", ("POST",)),
+        ("/settings/key", ("DELETE",)),
+        ("/about", ("GET",)),
     }
     assert expected <= routes
-    assert len(expected) == 11
+    assert len(expected) == 24
 
 
 def test_packaging_and_schema_are_aligned() -> None:
     text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'name = "supplier-rating"' in text
-    assert 'version = "0.2.0"' in text
-    assert supplier_rating.__version__ == "0.2.0"
+    assert 'version = "0.3.0"' in text
+    assert supplier_rating.__version__ == "0.3.0"
     assert 'supplier_rating = "supplier_rating.iface.cli:app"' in text
     assert "罗之之" in text and "15071889700" in text
     assert set(spec.OUTPUT_KEYS) == {"summary", "findings", "composition", "checks", "risks"}

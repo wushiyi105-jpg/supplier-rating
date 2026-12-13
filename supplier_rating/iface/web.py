@@ -104,7 +104,8 @@ def create_report(case: dict[str, Any]) -> dict[str, Any]:
         "status": record["status"],
         "item_count": record["item_count"],
         "blocking": record["blocking"],
-        "gate": {"passed": gate["passed"], "checks": gate["checks_count"]},
+        "gate": gate["passed"],
+        "gate_checks": gate["checks_count"],
         "product": {
             "company": facts["buyer"]["company"],
             "category": facts["buyer"]["category"],
