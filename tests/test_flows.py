@@ -189,7 +189,7 @@ def test_cli_end_to_end(cli_env: Path, tmp_path: Path) -> None:
 
     result = runner.invoke(app, ["doctor"])
     assert result.exit_code == 0
-    assert "version=0.2.0" in result.output
+    assert "version=0.3.0" in result.output
 
 
 def test_cli_reports_missing_report(cli_env: Path) -> None:

@@ -122,12 +122,14 @@ def export(
 @app.command()
 def revise(
     report_id: str = typer.Option(..., "--report-id", "-r", help=REPORT_HELP),
-    patch: str = typer.Option(..., "--patch", help="JSON 补丁，只允许 output 五个键"),
+    patch: Path = typer.Option(
+        ..., "--patch", exists=True, dir_okay=False, help="JSON 补丁文件，只允许 output 五个键"
+    ),
     db: Path = typer.Option(None, "--db", help=DB_HELP, dir_okay=False),
 ) -> None:
     """Apply a text patch, re-run the gates and bump the version."""
     try:
-        payload = json.loads(patch)
+        payload = json.loads(patch.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         console.print(f"[red]补丁不是合法 JSON：{exc}[/red]")
         raise typer.Exit(2) from exc

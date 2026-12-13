@@ -131,6 +131,8 @@ def list_reports() -> dict[str, Any]:
                 "status": row["status"],
                 "item_count": row["item_count"],
                 "blocking": row["blocking"],
+                "suppliers": len(row["facts"]["suppliers"]),
+                "average": row["facts"]["anchors"]["average_text"],
                 "updated_at": row["updated_at"],
             }
             for row in store.list()
@@ -151,6 +153,8 @@ def get_report(report_id: str) -> dict[str, Any]:
         "payload": row["payload"],
         "marks": row["marks"],
         "edits": row["edits"],
+        "gate": row["facts"]["gate"],
+        "counts": row["facts"]["counts"],
         "facts": {
             "totals": row["facts"]["totals"],
             "counts": row["facts"]["counts"],
