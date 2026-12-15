@@ -28,7 +28,7 @@ from tests import fixture_model
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / "examples" / "supplier-rating-case.json"
 EDITED_RISKS = [
-    "资质补齐与复评存在时间差，暂停新单期间可能影响交付节奏。",
+    "资质补齐与复评存在时间差，暂停新单期间可能影响交付节奏（复评后更新）。",
     "价格类提醒依赖同规格基准价，基准价更新后需重新比对一次。",
 ]
 
@@ -191,7 +191,7 @@ def test_cli_end_to_end(cli_env: Path, tmp_path: Path) -> None:
 
     result = runner.invoke(app, ["doctor"])
     assert result.exit_code == 0
-    assert "version=0.3.2" in result.output
+    assert "version=0.3.3" in result.output
 
 
 def test_cli_reports_missing_report(cli_env: Path) -> None:
