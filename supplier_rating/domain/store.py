@@ -78,7 +78,8 @@ class SheetStore:
 
     def _migrate(self) -> None:
         columns = {
-            row["name"] for row in self._conn.execute("PRAGMA table_info(supplier_sheets)").fetchall()
+            row["name"]
+            for row in self._conn.execute("PRAGMA table_info(supplier_sheets)").fetchall()
         }
         for name, definition in _EXTRA_COLUMNS.items():
             if name not in columns:
@@ -87,12 +88,13 @@ class SheetStore:
     def save(self, record: dict[str, Any]) -> None:
         self._conn.execute(
             """
-            INSERT INTO supplier_sheets (report_id, case_id, title, sources, input_sha256, version,
-                               status, item_count, blocking, payload, facts, marks, markdown,
-                               proof, edits, updated_at, case_json, draft, original_output,
-                               model_output, gate, plan, digests, stage, render_status, edited, edit_log,
-                               model_meta)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO supplier_sheets (report_id, case_id, title, sources, input_sha256,
+                               version, status, item_count, blocking, payload, facts, marks,
+                               markdown, proof, edits, updated_at, case_json, draft,
+                               original_output, model_output, gate, plan, digests, stage,
+                               render_status, edited, edit_log, model_meta)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(report_id) DO UPDATE SET
                 case_id=excluded.case_id,
                 title=excluded.title,
@@ -162,7 +164,9 @@ class SheetStore:
         return self._row(row) if row else None
 
     def list(self) -> list[dict[str, Any]]:
-        rows = self._conn.execute("SELECT * FROM supplier_sheets ORDER BY updated_at DESC").fetchall()
+        rows = self._conn.execute(
+            "SELECT * FROM supplier_sheets ORDER BY updated_at DESC"
+        ).fetchall()
         return [self._row(row) for row in rows]
 
     def summary(self) -> dict[str, Any]:
