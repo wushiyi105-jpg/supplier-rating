@@ -153,7 +153,17 @@ def get_report(report_id: str) -> dict[str, Any]:
         "payload": row["payload"],
         "marks": row["marks"],
         "edits": row["edits"],
+        "edit_log": row.get("edit_log", []),
         "gate": row["marks"],
+        "stage": row.get("stage", "base"),
+        "render_status": row.get("render_status", ""),
+        "digests": row.get("digests", {}),
+        "model_meta": row.get("model_meta", {}),
+        "plan": row.get("plan"),
+        "case": row.get("case"),
+        "draft": row.get("draft"),
+        "original_output": row.get("original_output"),
+        "model_output": row.get("model_output"),
         "counts": row["facts"]["counts"],
         "facts": {
             "totals": row["facts"]["totals"],
@@ -202,10 +212,14 @@ def edit_report(report_id: str, patch: dict[str, Any]) -> dict[str, Any]:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     except EditsRejected as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except TamperError as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
     return {
         "report_id": record["report_id"],
         "version": record["version"],
         "status": record["status"],
+        "stage": record.get("stage", "base"),
+        "digests": record.get("digests", {}),
         "gate": {"passed": record["marks"]["passed"], "checks": record["marks"]["checks_count"]},
     }
 
@@ -213,7 +227,7 @@ def edit_report(report_id: str, patch: dict[str, Any]) -> dict[str, Any]:
 @app.post("/reports/{report_id}/confirm")
 def confirm_report(report_id: str) -> dict[str, Any]:
     try:
-        record = engine.confirm_report(report_id, store=_store())
+        record = agent.confirm_agent(report_id, store=_store())
     except ReportNotFound as exc:
         raise HTTPException(status_code=404, detail=f"unknown report: {report_id}") from exc
     except TamperError as exc:
@@ -222,6 +236,8 @@ def confirm_report(report_id: str) -> dict[str, Any]:
         "report_id": record["report_id"],
         "version": record["version"],
         "status": record["status"],
+        "stage": record.get("stage", "base"),
+        "digests": record.get("digests", {}),
         "proof": record["proof"],
     }
 
@@ -327,7 +343,9 @@ def agent_confirm(report_id: str) -> dict[str, Any]:
     return {
         "report_id": record["report_id"],
         "status": record["status"],
+        "stage": record.get("stage", "base"),
         "plan_sha256": record.get("plan_sha256", ""),
+        "digests": record.get("digests", {}),
     }
 
 

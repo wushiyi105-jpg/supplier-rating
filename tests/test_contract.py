@@ -125,8 +125,8 @@ def test_web_exposes_stage_c_routes() -> None:
 def test_packaging_and_schema_are_aligned() -> None:
     text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert 'name = "supplier-rating"' in text
-    assert 'version = "0.3.0"' in text
-    assert supplier_rating.__version__ == "0.3.0"
+    assert 'version = "0.3.1"' in text
+    assert supplier_rating.__version__ == "0.3.1"
     assert 'supplier_rating = "supplier_rating.iface.cli:app"' in text
     assert "Genevieve Archer" in text and "JohnAbuhl@outlook.com" in text
     assert set(spec.OUTPUT_KEYS) == {"summary", "findings", "composition", "checks", "risks"}

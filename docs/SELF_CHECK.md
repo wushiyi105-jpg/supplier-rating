@@ -2,7 +2,7 @@
 
 - 项目：`supplier-rating`（供应商证据评分卡）
 - 批次：`next40-20261210`
-- 版本：`0.3.0`
+- 版本：`0.3.1`
 - 同 SHA CI：Python 3.10 / 3.12 双 job 全部成功，每 job 26 步，JUnit 各 **57 个测试用例、0 失败**（run 号与实际 SHA 见 `reviews/.../supplier-rating-REPORT.md`）
 - 证据：8 个 artifact（junit ×2、sheet ×2、synthetic-evidence ×2、agent-evidence ×2）
 - 自评：**92 / 100**（达标线 85）
@@ -56,4 +56,3 @@ py -3.12 scripts/synthetic_evidence.py
 py -3.12 scripts/agent_evidence.py
 py -3.12 -m pytest -q
 ```
-

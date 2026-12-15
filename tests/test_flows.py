@@ -43,6 +43,8 @@ def cli_env(
     monkeypatch.setenv("SUPPLIER_RATING_MODEL_API_KEY", "synthetic-key")
     monkeypatch.setenv("SUPPLIER_RATING_MODEL_NAME", "synthetic-model")
     monkeypatch.setenv("SUPPLIER_RATING_MODEL_TIMEOUT", "10")
+    for key in ("LLM_BASE_URL", "LLM_MODEL", "LLM_API_KEY", "LLM_TIMEOUT_SECONDS"):
+        monkeypatch.setenv(key, "")
     monkeypatch.delenv("SUPPLIER_RATING_SYNTHETIC_EVIDENCE", raising=False)
     yield db
 
@@ -189,7 +191,7 @@ def test_cli_end_to_end(cli_env: Path, tmp_path: Path) -> None:
 
     result = runner.invoke(app, ["doctor"])
     assert result.exit_code == 0
-    assert "version=0.3.0" in result.output
+    assert "version=0.3.1" in result.output
 
 
 def test_cli_reports_missing_report(cli_env: Path) -> None:

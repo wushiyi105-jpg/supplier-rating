@@ -144,6 +144,9 @@ def revise(
     except EditsRejected as exc:
         console.print(f"[red]补丁未通过门禁：{exc}[/red]")
         raise typer.Exit(4) from exc
+    except TamperError as exc:
+        console.print(f"[red]记录校验失败：{exc}[/red]")
+        raise typer.Exit(4) from exc
     console.print(f"[green]已升版：{record['report_id']}（v{record['version']}）[/green]")
 
 
@@ -187,7 +190,7 @@ def doctor() -> None:
     sample = Path(__file__).resolve().parents[2] / "examples" / "supplier-rating-case.json"
     console.print(f"package=supplier_rating version={__version__}")
     console.print(f"sample={'ok' if sample.exists() else 'missing'} path={sample}")
-    console.print("model env: BOM_COST_AUDIT_MODEL_BASE_URL / _API_KEY / _NAME / _TIMEOUT")
+    console.print("model env: SUPPLIER_RATING_MODEL_BASE_URL / _API_KEY / _NAME / _TIMEOUT")
     if not sample.exists():
         raise typer.Exit(1)
 

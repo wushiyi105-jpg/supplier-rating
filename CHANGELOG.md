@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 - 2026-12-15
+
+- 确认与编辑绑定完整原始 case、draft、原稿、模型稿、完整 gate、计划与摘要；确认时重建事实并重渲染 Markdown 做逐字节比对。
+- 普通 Web/CLI 确认与 Agent 确认统一走同一完整验真入口，confirmed 幂等返回；编辑保留计划/原稿/模型元信息，日志记录 before/after 与前后 SHA。
+- base/Agent/Web/CLI/probe 共用逐字段 effective_config：外部非空字段优先、SQLite 次之，不写全局环境；clear 仅清 SQLite Key，空 Key 不发送 Authorization。
+- 新增可信边界测试与 19 个实际 JSON/Markdown 证据文件，CI 归档 test-evidence 并复核 manifest、单字节篡改与 BYOK 六项观察。
+
 ## 0.3.0 - 2026-12-13
 
 - 阶段 C：7 个只读工具与 tool-or-final 计划（最多 5 步、终稿前至少两个不同工具）。
